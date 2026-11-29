@@ -63,18 +63,9 @@ contract ProposalContract {
 
     function calculateCurrentState() private view returns(bool) {
         Proposal storage proposal = proposal_history[counter];
+        uint256 total = proposal.approve + proposal.reject + proposal.pass;
 
-        uint256 approve = proposal.approve;
-        uint256 reject = proposal.reject;
-        uint256 pass = proposal.pass;
-
-        if (proposal.pass % 2 == 1) {
-            pass += 1;
-        }
-
-        pass = pass / 2;
-
-        if (approve > reject + pass) {
+        if (total > 0 && proposal.approve > (total / 2)) {
             return true;
         } else {
             return false;
