@@ -21,13 +21,21 @@ contract ProposalContract {
     // Store the proposal
     mapping(uint256 => Proposal) proposal_history; // Recordings of previous proposals
 
+    address[] private voted_addresses;
+
     modifier onlyOwner() {
         require(msg.sender == owner, "Only the owner can call this function");
         _;
     }
 
+    modifier active() {
+        require(proposal_history[counter].is_active == true, "The proposal is not active");
+        _;
+    }
+
     constructor() {
         owner = msg.sender;
+        voted_addresses.push(msg.sender);
     }
 
     function create(string calldata _title, string calldata _description, uint256 _total_vote_to_end) external onlyOwner {
