@@ -1,0 +1,45 @@
+{
+	"compiler": {
+		"version": "0.8.34+commit.80d5c536"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/Voting.sol": "ProposalContract"
+		},
+		"evmVersion": "osaka",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/Voting.sol": {
+			"keccak256": "0x1e5b783be1f11703b88d22e23e082fe81fce90e948184a6369b258d935c678bf",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://361ce1662166b60430af58f7da0d86955ef9c1ae9890107b57a622e905a7ca2b",
+				"dweb:/ipfs/QmWk7cJ2jqnFjhPRKG7b3KtuggLo4pkgbfaoA3CJGgoA4g"
+			]
+		}
+	},
+	"version": 1
+}
