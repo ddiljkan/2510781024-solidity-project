@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.18;
+
 contract ProposalContract {
     // Our contract code
 
+    address owner;
     uint private counter; // Counter for our Proposals
+
     struct Proposal {
         string title; // Brief title of the proposal
         string description; // Description of the proposal
@@ -18,9 +21,18 @@ contract ProposalContract {
     // Store the proposal
     mapping(uint256 => Proposal) proposal_history; // Recordings of previous proposals
 
-    function create(string calldata _title, string calldata _description, uint256 _total_vote_to_end) external {
+    modifier onlyOwner() {
+        require(msg.sender == owner, "Only the owner can call this function");
+        _;
+    }
+
+    constructor() {
+        owner = msg.sender;
+    }
+
+    function create(string calldata _title, string calldata _description, uint256 _total_vote_to_end) external onlyOwner {
         counter += 1;
         proposal_history[counter] = Proposal(_title, _description, 0, 0, 0, _total_vote_to_end, false, true);
-}
+    }
 
-}
+    }
