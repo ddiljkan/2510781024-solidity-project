@@ -52,15 +52,6 @@ contract ProposalContract {
         proposal_history[counter] = Proposal(_title, _description, 0, 0, 0, _total_vote_to_end, false, true);
     }
 
-    function isVoted(address _address) internal view returns (bool) {
-        for (uint i = 0; i < voted_addresses.length; i++) {
-            if (voted_addresses[i] == _address) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     function calculateCurrentState() private view returns(bool) {
         Proposal storage proposal = proposal_history[counter];
         uint256 total = proposal.approve + proposal.reject + proposal.pass;
@@ -93,6 +84,27 @@ contract ProposalContract {
             proposal.is_active = false;
             voted_addresses = [owner];
         }
+    }
+
+    function teminateProposal() external onlyOwner active {
+        proposal_history[counter].is_active = false;
+    }
+
+    function isVoted(address _address) public view returns (bool) {
+        for (uint i = 0; i < voted_addresses.length; i++) {
+            if (voted_addresses[i] == _address) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function getCurrentProposal() external view returns(Proposal memory) {
+        return proposal_history[counter];
+    }
+
+    function getProposal(uint256 number) external view returns(Proposal memory) {
+        return proposal_history[number];
     }
 
 }
